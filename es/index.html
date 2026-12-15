@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="es" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>De los tokens a los plugins · Conceptos de desarrollo agéntico</title>
+  <meta name="claude:search" content="Presentación animada de clase sobre el vocabulario de los agentes de código con IA: LLM, modelos de frontera, tokens, ventana de contexto, sesiones, harness, agentes, skills, MCP, hooks, plugins, marketplaces, la extensión de VS Code, Herdr y las diferencias entre Gemini, Claude Code y GitHub Copilot. Diapositivas a pantalla completa que se revelan clic a clic con las flechas o deslizando, en azul oscuro y claro.">
+  <meta name="description" content="Presentación animada de clase sobre el vocabulario de los agentes de código con IA: LLM, modelos de frontera, tokens, ventana de contexto, sesiones, harness, agentes, skills, MCP, hooks, plugins, marketplaces, la extensión de VS Code, Herdr y las diferencias entre Gemini, Claude Code y GitHub Copilot. Diapositivas a pantalla completa que se revelan clic a clic con las flechas o deslizando, en azul oscuro y claro.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <a class="skip-link" href="#deck-controls">Ir a los controles de la presentación</a>
+  <main id="deck" class="deck" aria-label="De los tokens a los plugins · Conceptos de desarrollo agéntico">
+
+    <section class="slide s-title" data-theme="dark" data-title="De tokens a plugins" data-effect="flow" data-fx-y="0.8">
+      <canvas class="fx-canvas" aria-hidden="true"></canvas>
+      <div class="stage">
+        <p class="eyebrow" data-step="0">Desarrollo agéntico · Fundamentos</p>
+        <h1 class="hero" data-step="0" data-split="chars">De tokens a plugins</h1>
+        <p class="hero-kicker" data-step="0" data-delay="420" data-anim="mask">el vocabulario de los agentes de código</p>
+        <p class="hero-sub" data-step="0" data-split="words" data-delay="650">Claude Code, Gemini, GitHub Copilot. <span class="accent">Las mismas piezas.</span></p>
+      </div>
+    </section>
+    <section class="slide s-intro" data-theme="light" data-title="Agenda" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">Qué esperar</p>
+<h2 class="h1" data-step="0" data-split="words">Cinco partes, un mapa.</h2>
+          <p class="intro-expect" data-step="0" data-delay="300">Al terminar podrás explicar cómo está armada cualquier herramienta de IA para código, qué hace cada parte y qué es lo que se paga.</p>
+        </div>
+        <div class="col-visual">
+          <p class="agenda-title" data-step="1">Agenda</p>
+          <ol class="agenda"><li data-step="1"><span class="num">1</span><span>La materia prima: LLM, tokens, contexto, sesión</span></li><li data-step="2"><span class="num">2</span><span>La máquina: harness, agente, subagente</span></li><li data-step="3"><span class="num">3</span><span>Las extensiones: skill, MCP, hook, plugin</span></li><li data-step="4"><span class="num">4</span><span>Dónde corre: terminal, VS Code, Herdr</span></li><li data-step="5"><span class="num">5</span><span>El mercado y la cuenta</span></li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-idea" data-theme="dark" data-title="LLM" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">1 · La materia prima</p>
+<h2 class="h1" data-step="0" data-split="words">Un LLM predice el siguiente token.</h2>
+          <ul class="beats"><li data-step="1">Un <strong>LLM</strong> (modelo de lenguaje grande) es una red neuronal entrenada con enormes cantidades de texto.</li><li data-step="2">Escribe un token a la vez, eligiendo entre las continuaciones más probables.</li><li data-step="3">Su conocimiento llega hasta una <strong>fecha de corte</strong>. Lo nuevo o lo privado debe llegarle por el contexto.</li><li data-step="4">Escribe lo probable, no lo verificado. Su salida debe revisarse.</li></ul>
+        </div>
+        <figure class="col-visual">
+          <svg class="diagram" viewBox="0 0 760 430" role="img" aria-labelledby="cap-llm">
+            <path class="trunk" data-step="0" data-anim="draw" pathLength="1" d="M40 190 H720"/>
+            <circle class="commit" data-step="1" data-anim="scale" cx="70" cy="190" r="12"/><text class="mono-label" data-step="1" x="70" y="150" text-anchor="middle">La</text><circle class="commit" data-step="1" data-anim="scale" cx="195" cy="190" r="12"/><text class="mono-label" data-step="1" x="195" y="150" text-anchor="middle">capital</text><circle class="commit" data-step="1" data-anim="scale" cx="300" cy="190" r="12"/><text class="mono-label" data-step="1" x="300" y="150" text-anchor="middle">de</text><circle class="commit" data-step="1" data-anim="scale" cx="430" cy="190" r="12"/><text class="mono-label" data-step="1" x="430" y="150" text-anchor="middle">Colombia</text><circle class="commit" data-step="1" data-anim="scale" cx="560" cy="190" r="12"/><text class="mono-label" data-step="1" x="560" y="150" text-anchor="middle">es</text>
+            <g class="tag" data-step="2" data-anim="drop"><rect x="615" y="128" width="130" height="44" rx="10"/><text x="680" y="158">Bogotá</text></g>
+            <text class="aside" data-step="2" x="680" y="235" text-anchor="middle">el más probable</text>
+            <g class="env-links"><path data-step="3" data-anim="draw" pathLength="1" d="M190 320 V202"/><path data-step="3" data-anim="draw" pathLength="1" d="M530 320 V202"/></g>
+            <g class="env" data-step="3" data-anim="scale"><rect x="40" y="320" width="300" height="92" rx="14"/><text class="env-name" x="190" y="360">Entrenamiento</text><text class="env-sub" x="190" y="390">hasta la fecha de corte</text></g>
+            <g class="env" data-step="3" data-anim="scale"><rect x="380" y="320" width="300" height="92" rx="14"/><text class="env-name" x="530" y="360">Contexto</text><text class="env-sub" x="530" y="390">lo que se le da ahora</text></g>
+          </svg>
+          <figcaption class="sr-only" id="cap-llm">Las palabras La capital de Colombia es entran al modelo y se produce el siguiente token Bogotá. El modelo se apoya en su entrenamiento y en el contexto.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="slide s-frontier" data-theme="light" data-title="Modelos de frontera" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">1 · La materia prima</p>
+<h2 class="h1" data-step="0" data-split="words">Modelos de frontera.</h2>
+          <ul class="beats"><li data-step="1">Un <strong>modelo de frontera</strong> es uno de los modelos más capaces disponibles en un momento dado.</li><li data-step="2">La etiqueta es relativa: la frontera se mueve con cada nueva generación.</li><li data-step="3">Pocas organizaciones los entrenan, por el costo en datos y cómputo. Anthropic, Google y OpenAI están entre ellas.</li><li data-step="4">Los agentes dependen de ellos: en una cadena larga de decisiones, un error pequeño por paso se acumula.</li></ul>
+        </div>
+        <div class="col-visual">
+          <dl class="who">
+            <div class="who-row" data-step="1"><dt>Intermedio</dt><dd>Equilibrio entre calidad, velocidad y costo. La opción para programar a diario.</dd></div>
+            <div class="who-row" data-step="2"><dt>Frontera</dt><dd>Mejor razonamiento, más lento y más costoso. Para diseño, errores difíciles y tareas largas.</dd></div>
+            <div class="who-row" data-step="3"><dt>Pequeño</dt><dd>Rápido y barato, con menos profundidad. Para búsquedas, renombrados y resúmenes.</dd></div>
+          </dl>
+          <p class="callout" data-step="4">Error típico: usar el modelo más grande para todo. Gasta el límite más rápido sin ganancia en el trabajo simple.</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-token" data-theme="dark" data-title="Token" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">1 · La materia prima</p>
+<h2 class="h1" data-step="0" data-split="words">Token: la unidad de todo.</h2>
+          <ul class="beats"><li data-step="1">Un <strong>token</strong> es la unidad de texto que un modelo lee y escribe. Normalmente es un fragmento de palabra.</li><li data-step="2">Regla práctica en inglés: unos 4 caracteres por token. Varía según el modelo y el idioma.</li><li data-step="3">Los tokens de <strong>entrada</strong> (lo que lee) y de <strong>salida</strong> (lo que escribe) se cuentan por separado.</li><li data-step="4">Los límites, la memoria y la cuenta se miden en tokens.</li></ul>
+        </div>
+        <div class="col-visual">
+          <div class="flow">
+            <div class="flow-box" data-step="1"><span class="flow-k">Texto</span><span class="flow-v flow-v-text">unbelievably</span></div>
+            <span class="flow-op" data-step="1" data-anim="fade">→</span>
+            <div class="flow-box flow-out" data-step="1"><span class="flow-k">Tokens</span><span class="flow-v" data-step="1" data-anim="none" data-counter data-from="0" data-to="3">0</span></div>
+          </div>
+          <ul class="env-row">
+            <li class="chip" data-step="2" data-anim="pop"><span class="chip-name">un</span><span class="gate">token 1</span></li>
+            <li class="chip" data-step="2" data-anim="pop"><span class="chip-name">believ</span><span class="gate">token 2</span></li>
+            <li class="chip" data-step="2" data-anim="pop"><span class="chip-name">ably</span><span class="gate">token 3</span></li>
+          </ul>
+          <p class="footnote" data-step="2" data-delay="500">División ilustrativa. Cada modelo tiene su propio tokenizador.</p>
+          <p class="callout" data-step="4">Error típico: creer que solo cuenta el prompt. Los archivos leídos, los resultados de herramientas y todo el historial también son tokens.</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-context" data-theme="light" data-title="Ventana de contexto" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">1 · La materia prima</p>
+<h2 class="h1" data-step="0" data-split="words">Ventana de contexto.</h2>
+          <ul class="beats"><li data-step="1">La <strong>ventana de contexto</strong> es el máximo de tokens que el modelo puede ver a la vez. Es su memoria de trabajo.</li><li data-step="2">Contiene todo junto: instrucciones del sistema, herramientas, la conversación y lo que el agente ha leído.</li><li data-step="3">Cuando se llena, la parte antigua se resume (<strong>compactación</strong>). La tarea sigue, pero se pierden detalles.</li><li data-step="4">Cada turno reenvía el contexto, así que más contexto significa más tokens por turno.</li></ul>
+        </div>
+        <div class="col-visual">
+          <ul class="env-row">
+            <li class="chip" data-step="2" data-anim="pop"><span class="chip-name">sistema</span><span class="gate">siempre está</span></li>
+            <li class="chip" data-step="2" data-anim="pop"><span class="chip-name">herramientas</span><span class="gate">skills y MCP</span></li>
+            <li class="chip" data-step="2" data-anim="pop"><span class="chip-name">conversación</span><span class="gate">crece cada turno</span></li>
+            <li class="chip" data-step="2" data-anim="pop"><span class="chip-name">archivos</span><span class="gate gate-prod">lo que más llena</span></li>
+            <li class="chip chip-new" data-step="3" data-anim="pop"><span class="chip-name">libre</span><span class="gate gate-prod">lo que queda</span></li>
+          </ul>
+          <p class="callout" data-step="4">Lo que no está dentro de la ventana no existe para el modelo. El contexto es espacio de trabajo, no almacenamiento.</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-session" data-theme="dark" data-title="Sesión" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">1 · La materia prima</p>
+<h2 class="h1" data-step="0" data-split="words">Sesión.</h2>
+          <ul class="beats"><li data-step="1">Una <strong>sesión</strong> es una conversación con el agente, con su contexto acumulado, asociada a un directorio de trabajo.</li><li data-step="2">Se guarda en tu máquina, por lo que puede retomarse después con su historial.</li><li data-step="3">Una sesión nueva empieza vacía. Solo pasan los archivos persistentes: <code>CLAUDE.md</code>, skills y configuración.</li><li data-step="4">Buena práctica: una sesión por tarea. Un contexto fresco es más barato y más enfocado.</li></ul>
+        </div>
+        <div class="col-visual">
+          <div class="code-window" data-step="0" data-anim="fade"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">terminal</span></div><div class="code-body"><pre class="code-line" data-step="1"><code>$ claude             <b># sesión nueva</b></code></pre><pre class="code-line add" data-step="2"><code>$ claude --continue  <b># la última</b></code></pre><pre class="code-line add" data-step="2"><code>$ claude --resume    <b># una anterior</b></code></pre></div></div>
+          <p class="callout" data-step="4" data-delay="300">Cuidado con la palabra: en los planes de Claude, “límite de sesión” también nombra la ventana de uso que se reinicia cada cinco horas.</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-hook" data-theme="ember" data-title="¿Quién lee tus archivos?" data-transition="stinger">
+      <div class="stage">
+        <p class="eyebrow" data-step="0">De la parte 1 a la parte 2</p>
+        <h2 class="hook-q" data-step="0" data-split="words">Si el modelo solo escribe texto, ¿quién lee tus archivos?</h2>
+        <p class="hook-a" data-step="1" data-anim="mask">El software que lo rodea. El modelo pide una acción en texto, y otro programa la ejecuta y le devuelve el resultado.</p>
+        <p class="bridge" data-step="2">Ese programa tiene nombre: el harness.</p>
+      </div>
+    </section>
+    <section class="slide s-hub" data-theme="light" data-title="Harness" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">2 · La máquina</p>
+<h2 class="h1" data-step="0" data-split="words">Harness: lo que rodea al modelo.</h2>
+          <ul class="beats"><li data-step="1">Un <strong>harness</strong> es el software que envuelve a un modelo: ejecuta el ciclo, ofrece herramientas, aplica permisos y administra el contexto.</li><li data-step="2">Claude Code, Gemini CLI y GitHub Copilot son harnesses.</li><li data-step="3">El mismo modelo en otro harness se comporta distinto: cambian herramientas, prompts y permisos.</li></ul>
+          <p class="callout" data-step="3" data-delay="400">El modelo es el motor. El harness es el resto del carro.</p>
+        </div>
+        <figure class="col-visual">
+<svg class="diagram" viewBox="0 0 680 480" role="img" aria-labelledby="cap-harness"><g class="teams"><g data-step="1" data-anim="scale"><rect x="10" y="30" width="170" height="60" rx="12"/><text x="95" y="68">Ciclo</text></g><g data-step="1" data-anim="scale"><rect x="10" y="150" width="170" height="60" rx="12"/><text x="95" y="188">Herramientas</text></g><g data-step="1" data-anim="scale"><rect x="10" y="270" width="170" height="60" rx="12"/><text x="95" y="308">Permisos</text></g><g data-step="1" data-anim="scale"><rect x="10" y="390" width="170" height="60" rx="12"/><text x="95" y="428">Contexto</text></g></g><g class="links"><path data-step="1" data-anim="draw" pathLength="1" d="M180 60 C 235 60 225 240 280 240"/><path data-step="1" data-anim="draw" pathLength="1" d="M180 180 C 235 180 225 240 280 240"/><path data-step="1" data-anim="draw" pathLength="1" d="M180 300 C 235 300 225 240 280 240"/><path data-step="1" data-anim="draw" pathLength="1" d="M180 420 C 235 420 225 240 280 240"/></g>
+<g class="pipeline" data-step="2" data-anim="scale"><rect x="280" y="190" width="160" height="100" rx="16"/><text x="360" y="249">Harness</text></g>
+<path class="link-out" data-step="3" data-anim="draw" pathLength="1" d="M440 240 H495"/>
+<g class="aws" data-step="3" data-anim="scale"><rect x="495" y="190" width="175" height="100" rx="16"/><text x="582" y="249">Modelo</text></g>
+<g class="pulses" data-step="3" data-anim="fade"><path class="pulse" d="M180 60 C 235 60 225 240 280 240"/><path class="pulse" d="M180 180 C 235 180 225 240 280 240"/><path class="pulse" d="M180 300 C 235 300 225 240 280 240"/><path class="pulse" d="M180 420 C 235 420 225 240 280 240"/><path class="pulse" d="M440 240 H495"/></g></svg>
+<figcaption class="sr-only" id="cap-harness">Ciclo, herramientas, permisos y contexto alimentan al harness, que habla con el modelo.</figcaption></figure>
+      </div>
+    </section>
+    <section class="slide s-agent" data-theme="dark" data-title="Agente" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">2 · La máquina</p>
+<h2 class="h1" data-step="0" data-split="words">Agente: un modelo en un ciclo.</h2>
+          <p class="lead-line" data-step="0" data-delay="300">Un <strong>agente</strong> es un modelo que decide una acción, usa una herramienta, observa el resultado y repite hasta terminar la tarea.</p>
+          <p class="callout" data-step="4">Un chat responde una vez. Un agente sigue trabajando hasta terminar o hasta necesitarte.</p>
+        </div>
+        <div class="col-visual">
+          <ol class="numbered">
+            <li data-step="1"><span class="num">1</span><span><strong>Pensar.</strong> El modelo lee el contexto y decide la siguiente acción.</span></li>
+            <li data-step="2"><span class="num">2</span><span><strong>Actuar.</strong> El harness ejecuta la herramienta: leer un archivo, correr las pruebas, editar código.</span></li>
+            <li data-step="3"><span class="num">3</span><span><strong>Observar.</strong> El resultado vuelve al contexto y el ciclo empieza de nuevo.</span></li>
+          </ol>
+          <p class="footnote" data-step="3" data-delay="500">Cada vuelta del ciclo gasta tokens: el contexto se envía de nuevo cada vez.</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-ephemeral" data-theme="light" data-title="Subagente" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">2 · La máquina</p>
+<h2 class="h1" data-step="0" data-split="words">Subagente: un ayudante con contexto propio.</h2>
+          <ul class="beats"><li data-step="1">Un <strong>subagente</strong> es un agente ayudante con su propia ventana de contexto. El agente principal le delega una tarea.</li><li data-step="2">Hace la lectura pesada por su lado y devuelve solo el resultado.</li><li data-step="3">Dos ganancias: el contexto principal queda limpio y varios subagentes pueden trabajar en paralelo.</li></ul>
+          <p class="bridge" data-step="4">Solo sabe lo que le dice el mensaje de delegación.</p>
+        </div>
+        <figure class="col-visual">
+          <svg class="diagram" viewBox="0 0 760 430" role="img" aria-labelledby="cap-sub">
+            <path class="trunk" data-step="0" data-anim="draw" pathLength="1" d="M40 320 H720"/>
+            <text class="mono-label" data-step="0" x="40" y="370">agente principal</text>
+            <circle class="commit" data-step="1" data-anim="scale" cx="140" cy="320" r="12"/>
+            <path class="branch" data-step="1" data-anim="draw" pathLength="1" d="M140 320 C 210 320 200 180 280 180 H 460"/>
+            <circle class="branch-commit" data-step="1" data-anim="scale" cx="330" cy="180" r="10"/>
+            <circle class="branch-commit" data-step="1" data-anim="scale" cx="410" cy="180" r="10"/>
+            <text class="mono-label small" data-step="1" x="70" y="250">subagente</text>
+            <path class="eph-link" data-step="2" data-anim="draw" pathLength="1" d="M370 180 V130"/>
+            <g class="eph-env" data-step="2" data-anim="scale"><rect x="220" y="34" width="300" height="96" rx="14"/><text class="eph-title" x="370" y="74">Contexto propio</text><text class="eph-sub" x="370" y="104">aquí lee 40 archivos</text></g>
+            <path class="branch" data-step="3" data-anim="draw" pathLength="1" d="M460 180 C 540 180 530 320 600 320"/>
+            <circle class="commit" data-step="3" data-anim="scale" cx="600" cy="320" r="12"/>
+            <g class="tag" data-step="3" data-anim="drop"><rect x="535" y="232" width="130" height="44" rx="10"/><text x="600" y="262">6 líneas</text></g>
+            <text class="aside" data-step="3" x="600" y="375">solo vuelve el resultado</text>
+          </svg>
+          <figcaption class="sr-only" id="cap-sub">El agente principal delega en un subagente que trabaja en su propio contexto y devuelve solo un resultado corto.</figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="slide s-skill" data-theme="dark" data-title="Skill" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">3 · Las extensiones</p>
+<h2 class="h1" data-step="0" data-split="words">Skill: conocimiento bajo demanda.</h2>
+          <ul class="beats"><li data-step="1">Un <strong>skill</strong> es una carpeta con un archivo <code>SKILL.md</code>: instrucciones que el agente carga solo cuando la tarea las necesita.</li><li data-step="2">Solo el nombre y la descripción están siempre en contexto. El cuerpo se carga bajo demanda, así que muchos skills cuestan pocos tokens.</li><li data-step="3">El agente lo activa solo, o se ejecuta como <code>/review-mr</code>. Vive en <code>~/.claude/skills/</code> o dentro del repositorio.</li></ul>
+        </div>
+        <div class="col-visual">
+          <div class="code-window" data-step="0" data-anim="fade"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">review-mr/SKILL.md</span></div><div class="code-body"><pre class="code-line" data-step="1"><code>---</code></pre><pre class="code-line" data-step="1"><code>name: review-mr</code></pre><pre class="code-line add" data-step="2"><code>description: Revisar un merge request</code></pre><pre class="code-line" data-step="1"><code>---</code></pre><pre class="code-line" data-step="3"><code>1. Leer el diff</code></pre><pre class="code-line" data-step="3"><code>2. Reportar por severidad</code></pre></div></div>
+          <p class="callout" data-step="3" data-delay="500">Error típico: una descripción vaga. El agente decide si carga el skill leyendo esa línea.</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-hub" data-theme="light" data-title="MCP" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">3 · Las extensiones</p>
+<h2 class="h1" data-step="0" data-split="words">MCP: un conector para todo.</h2>
+          <ul class="beats"><li data-step="1"><strong>MCP</strong> (Model Context Protocol) es un estándar abierto para conectar agentes con sistemas externos. El agente es el cliente y cada sistema expone un servidor.</li><li data-step="2">Anthropic lo publicó en 2024. Lo soportan Claude Code, Gemini CLI y GitHub Copilot.</li><li data-step="3">Cada servidor conectado agrega herramientas al contexto: cuesta tokens en cada turno.</li><li data-step="4">Es el puerto USB-C de la IA: un conector, muchos dispositivos.</li></ul>
+        </div>
+        <figure class="col-visual">
+<svg class="diagram" viewBox="0 0 680 480" role="img" aria-labelledby="cap-mcp"><g class="teams"><g data-step="1" data-anim="scale"><rect x="10" y="70" width="170" height="60" rx="12"/><text x="95" y="108">Jira</text></g><g data-step="1" data-anim="scale"><rect x="10" y="205" width="170" height="60" rx="12"/><text x="95" y="243">Base de datos</text></g><g data-step="1" data-anim="scale"><rect x="10" y="340" width="170" height="60" rx="12"/><text x="95" y="378">GitLab</text></g></g><g class="links"><path data-step="1" data-anim="draw" pathLength="1" d="M180 100 C 235 100 225 240 280 240"/><path data-step="1" data-anim="draw" pathLength="1" d="M180 235 C 235 235 225 240 280 240"/><path data-step="1" data-anim="draw" pathLength="1" d="M180 370 C 235 370 225 240 280 240"/></g>
+<g class="pipeline" data-step="2" data-anim="scale"><rect x="280" y="190" width="160" height="100" rx="16"/><text x="360" y="249">MCP</text></g>
+<path class="link-out" data-step="3" data-anim="draw" pathLength="1" d="M440 240 H495"/>
+<g class="aws" data-step="3" data-anim="scale"><rect x="495" y="190" width="175" height="100" rx="16"/><text x="582" y="249">Agente</text></g>
+<g class="pulses" data-step="3" data-anim="fade"><path class="pulse" d="M180 100 C 235 100 225 240 280 240"/><path class="pulse" d="M180 235 C 235 235 225 240 280 240"/><path class="pulse" d="M180 370 C 235 370 225 240 280 240"/><path class="pulse" d="M440 240 H495"/></g></svg>
+<figcaption class="sr-only" id="cap-mcp">Jira, una base de datos y GitLab exponen cada uno un servidor MCP que el agente usa con el mismo protocolo.</figcaption></figure>
+      </div>
+    </section>
+    <section class="slide s-which" data-theme="dark" data-title="¿Cuál pieza?" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">3 · Las extensiones</p>
+<h2 class="h1" data-step="0" data-split="words">¿Qué pieza necesito?</h2>
+          <p class="lead-line" data-step="0" data-delay="300">La pregunta es qué le falta al agente: conocimiento, acceso, disciplina o espacio. Cada respuesta apunta a una pieza.</p>
+          <p class="callout" data-step="5">Error típico: escribir “siempre corre las pruebas” en un skill. Un skill es un consejo que el modelo puede saltarse. Un hook lo ejecuta el harness.</p>
+        </div>
+        <div class="col-visual">
+          <dl class="who">
+            <div class="who-row" data-step="1"><dt>Skill</dt><dd><strong>Conocimiento.</strong> Cómo hacer una tarea, como la lista de revisión del equipo.</dd></div>
+            <div class="who-row" data-step="2"><dt>MCP</dt><dd><strong>Alcance.</strong> Herramientas y datos fuera de la máquina, como leer un ticket de Jira.</dd></div>
+            <div class="who-row" data-step="3"><dt>Hook</dt><dd><strong>Garantía.</strong> Un comando que el harness siempre ejecuta en un punto fijo, como el linter tras cada edición.</dd></div>
+            <div class="who-row" data-step="4"><dt>Subagente</dt><dd><strong>Aislamiento.</strong> Un contexto separado, como explorar una base de código grande.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-hub" data-theme="light" data-title="Plugin y marketplace" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">3 · Las extensiones</p>
+<h2 class="h1" data-step="0" data-split="words">Plugin y marketplace.</h2>
+          <ul class="beats"><li data-step="1">Un <strong>plugin</strong> es un directorio que empaqueta skills, agentes, hooks y servidores MCP para instalarlos como una unidad.</li><li data-step="2">Un <strong>marketplace</strong> es un catálogo que lista plugins y de dónde obtenerlos.</li><li data-step="3"><code>/plugin</code> explora e instala. <code>/plugin marketplace add</code> agrega un catálogo.</li><li data-step="4">Un plugin puede traer código que corre en tu máquina. Conviene instalar solo de fuentes confiables.</li></ul>
+          <p class="footnote" data-step="4" data-delay="500">“Claude Marketplace” (claude.com/marketplace) es un sitio web para explorar, no un catálogo que se agregue así.</p>
+        </div>
+        <figure class="col-visual">
+<svg class="diagram" viewBox="0 0 680 480" role="img" aria-labelledby="cap-plugin"><g class="teams"><g data-step="1" data-anim="scale"><rect x="10" y="30" width="170" height="60" rx="12"/><text x="95" y="68">Skills</text></g><g data-step="1" data-anim="scale"><rect x="10" y="150" width="170" height="60" rx="12"/><text x="95" y="188">Agentes</text></g><g data-step="1" data-anim="scale"><rect x="10" y="270" width="170" height="60" rx="12"/><text x="95" y="308">Hooks</text></g><g data-step="1" data-anim="scale"><rect x="10" y="390" width="170" height="60" rx="12"/><text x="95" y="428">MCP</text></g></g><g class="links"><path data-step="1" data-anim="draw" pathLength="1" d="M180 60 C 235 60 225 240 280 240"/><path data-step="1" data-anim="draw" pathLength="1" d="M180 180 C 235 180 225 240 280 240"/><path data-step="1" data-anim="draw" pathLength="1" d="M180 300 C 235 300 225 240 280 240"/><path data-step="1" data-anim="draw" pathLength="1" d="M180 420 C 235 420 225 240 280 240"/></g>
+<g class="pipeline" data-step="2" data-anim="scale"><rect x="280" y="190" width="160" height="100" rx="16"/><text x="360" y="249">Plugin</text></g>
+<path class="link-out" data-step="3" data-anim="draw" pathLength="1" d="M440 240 H495"/>
+<g class="aws" data-step="3" data-anim="scale"><rect x="495" y="190" width="175" height="100" rx="16"/><text x="582" y="249">Marketplace</text></g>
+<g class="pulses" data-step="3" data-anim="fade"><path class="pulse" d="M180 60 C 235 60 225 240 280 240"/><path class="pulse" d="M180 180 C 235 180 225 240 280 240"/><path class="pulse" d="M180 300 C 235 300 225 240 280 240"/><path class="pulse" d="M180 420 C 235 420 225 240 280 240"/><path class="pulse" d="M440 240 H495"/></g></svg>
+<figcaption class="sr-only" id="cap-plugin">Skills, agentes, hooks y servidores MCP se empaquetan en un plugin, que se lista en un marketplace.</figcaption></figure>
+      </div>
+    </section>
+    <section class="slide s-usecases" data-theme="dark" data-title="Un agente bien extendido" >
+      <div class="stage">
+        <p class="eyebrow" data-step="0">3 · Las extensiones, de un vistazo</p>
+        <p class="usecases-lead" data-step="0">Un agente bien extendido:</p>
+        <ul class="usecases"><li data-step="1"><span class="uc-mark"></span>Sabe cómo trabaja tu equipo (skills)</li><li data-step="2"><span class="uc-mark"></span>Llega a tus sistemas (MCP)</li><li data-step="3"><span class="uc-mark"></span>Cumple reglas que nunca fallan (hooks)</li><li data-step="4"><span class="uc-mark"></span>Se instala en un paso (plugins)</li></ul>
+        <p class="bridge" data-step="5">¿Y dónde corre todo esto?</p>
+      </div>
+    </section>
+    <section class="slide s-where" data-theme="light" data-title="Dónde corre" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">4 · Dónde corre</p>
+<h2 class="h1" data-step="0" data-split="words">Un harness, varias caras.</h2>
+          <ul class="beats"><li data-step="1"><strong>Terminal (CLI):</strong> se escribe <code>claude</code> dentro del repositorio. Se puede automatizar y funciona por SSH.</li><li data-step="2"><strong>Extensión de VS Code:</strong> un panel de chat en el editor, con diffs en línea, menciones de archivos con <code>@</code>, revisión del plan y la lista de sesiones.</li><li data-step="3">La extensión es una cara gráfica del mismo harness. Trae su propia copia del CLI.</li><li data-step="4">No hay que confundirla con la extensión de GitHub Copilot: ambas viven en VS Code, pero son harnesses distintos.</li></ul>
+        </div>
+        <figure class="col-visual switch-card" data-step="0" data-anim="fade">
+          <p class="switch-key">Mismo harness. Se elige la cara:</p>
+          <div class="switch" data-step="2" data-anim="none"><span class="switch-opt opt-a">Terminal</span><span class="switch-opt opt-b">VS Code</span><span class="knob"></span></div>
+          <p class="switch-hint" data-step="3">Las reglas de permisos, los hooks y la configuración<br>se comparten entre ambas.</p>
+        </figure>
+      </div>
+    </section>
+    <section class="slide s-herdr" data-theme="dark" data-title="Herdr" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">4 · Dónde corre</p>
+<h2 class="h1" data-step="0" data-split="words">Herdr: muchos agentes, una ventana.</h2>
+          <ul class="beats"><li data-step="1"><strong>Herdr</strong> es un multiplexor de terminal de código abierto hecho para agentes de código. Es de terceros, no forma parte de Claude Code.</li><li data-step="2">Ejecuta varios agentes lado a lado y muestra el estado de cada uno: trabajando, bloqueado, terminado o inactivo.</li><li data-step="3">Las sesiones siguen corriendo si se cierra la ventana o se cae la conexión SSH.</li><li data-step="4">No es un agente: no escribe código. Y cada agente se sigue cobrando según su propio plan.</li></ul>
+        </div>
+        <div class="col-visual">
+          <ul class="env-row" style="margin-bottom:calc(var(--u)*2)">
+            <li class="chip" data-step="2" data-anim="pop"><span class="chip-name">claude</span><span class="gate">trabajando</span></li>
+            <li class="chip chip-new" data-step="2" data-anim="pop"><span class="chip-name">codex</span><span class="gate gate-prod">bloqueado: te necesita</span></li>
+            <li class="chip" data-step="2" data-anim="pop"><span class="chip-name">copilot</span><span class="gate">terminado</span></li>
+          </ul>
+          <div class="code-window" data-step="0" data-anim="fade"><div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="file">terminal</span></div><div class="code-body"><pre class="code-line add" data-step="3"><code>$ herdr integration install claude</code></pre></div></div>
+          <p class="footnote" data-step="3" data-delay="500">Ese comando instala un hook para que Claude Code le reporte su sesión a Herdr.</p>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-hook" data-theme="ember" data-title="¿Usar Copilot es no usar Claude?" >
+      <div class="stage">
+        <p class="eyebrow" data-step="0">5 · El mercado</p>
+        <h2 class="hook-q" data-step="0" data-split="words">“Yo uso Copilot, no Claude.” ¿Eso se puede comparar?</h2>
+        <p class="hook-a" data-step="1" data-anim="mask">No del todo. Uno es un harness y el otro es una familia de modelos. Con Copilot es posible estar usando un modelo Claude.</p>
+      </div>
+    </section>
+    <section class="slide s-market" data-theme="dark" data-title="Modelos y harnesses" >
+      <div class="stage">
+        <p class="eyebrow" data-step="0">5 · El mercado</p>
+<h2 class="h1" data-step="0" data-split="words">Dos capas distintas.</h2>
+        <div class="fit-grid">
+          <div class="fit-col" data-step="1"><h3 class="fit-name">Modelos</h3>
+            <ul class="fit-list"><li><strong>Gemini</strong> · Google</li><li><strong>Claude</strong> · Anthropic</li><li><strong>GPT</strong> · OpenAI</li><li>Leen y escriben tokens. Nada más.</li></ul></div>
+          <div class="fit-col fit-trunk" data-step="2"><h3 class="fit-name">Harnesses</h3>
+            <ul class="fit-list"><li><strong>Gemini CLI</strong> · Google · usa Gemini</li><li><strong>Claude Code</strong> · Anthropic · usa Claude</li><li><strong>GitHub Copilot</strong> · GitHub · usa modelos de varios proveedores</li><li>Ejecutan el ciclo, las herramientas y los permisos.</li></ul></div>
+        </div>
+        <p class="callout" data-step="3">Google y Anthropic construyen el motor y el carro. Copilot construye el carro y alquila motores de varios fabricantes.</p>
+      </div>
+    </section>
+    <section class="slide s-three" data-theme="light" data-title="Tres herramientas" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">5 · El mercado</p>
+<h2 class="h1" data-step="0" data-split="words">Misma arquitectura, distintos dueños.</h2>
+          <ul class="beats"><li data-step="4">Las tres son un ciclo con herramientas alrededor de un modelo, y las tres hablan MCP.</li><li data-step="5">Las fronteras se mueven: GitHub puede alojar un agente de código de Claude pagado con la suscripción de Copilot (vista previa pública).</li><li data-step="6">Las listas de modelos y los precios cambian cada pocos meses. Conviene aprender la estructura y revisar el detalle en la página del proveedor.</li></ul>
+        </div>
+        <div class="col-visual">
+          <dl class="who">
+            <div class="who-row" data-step="1"><dt>Gemini CLI</dt><dd>Agente de código abierto para la terminal. Ciclo de razonar y actuar, herramientas integradas, servidores MCP locales o remotos.</dd></div>
+            <div class="who-row" data-step="2"><dt>Claude Code</dt><dd>Terminal, editor, escritorio y web. Un sistema de extensiones amplio: skills, hooks, subagentes y plugins.</dd></div>
+            <div class="who-row" data-step="3"><dt>Copilot</dt><dd>Integrado al editor y a GitHub. Selector de modelos de varios proveedores y un agente en la nube que abre pull requests.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-bill" data-theme="dark" data-title="Límites y créditos" >
+      <div class="stage">
+        <p class="eyebrow" data-step="0">5 · La cuenta</p>
+<h2 class="h1" data-step="0" data-split="words">Límites y créditos.</h2>
+        <div class="fit-grid">
+          <div class="fit-col tr-pros" data-step="1"><h3 class="fit-name">Incluido en el plan</h3>
+            <ul class="fit-list"><li>Un <strong>límite de uso</strong> es el uso que incluye un plan, medido por debajo en tokens.</li><li>Planes de Claude: un límite que se reinicia cada cinco horas, más un límite semanal.</li></ul></div>
+          <div class="fit-col tr-cons" data-step="2"><h3 class="fit-name">Más allá del límite</h3>
+            <ul class="fit-list"><li>Los <strong>créditos</strong> son un saldo pagado para seguir trabajando pasado el límite.</li><li>Claude: opcionales, a tarifas estándar del API, con un tope de gasto.</li><li>Copilot: se consumen por sesión de agente, según modelo y tokens.</li></ul></div>
+        </div>
+        <p class="callout" data-step="3">Un “crédito” no es la misma unidad en cada herramienta. Para gastar menos: una sesión nueva por tarea y un modelo pequeño para lo simple.</p>
+      </div>
+    </section>
+    <section class="slide s-quiz" data-theme="light" data-title="Pregunta 1" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">Pregunta 1</p>
+<h2 class="h1" data-step="0" data-split="words">¿Modelos distintos?</h2>
+          <p class="lead-line" data-step="0" data-delay="300">Un compañero dice: “Tú usas Copilot y yo Gemini CLI, entonces trabajamos con modelos distintos.” ¿Qué está mal?</p>
+          <p class="callout" data-step="2"><strong>Respuesta: B.</strong> Modelo y harness son capas separadas. Dos usuarios de Copilot pueden estar en modelos distintos.</p>
+        </div>
+        <div class="col-visual">
+          <ol class="numbered"><li data-step="1"><span class="num">A</span><span>Nada. Cada herramienta tiene exactamente un modelo.</span></li><li data-step="1"><span class="num">B</span><span>Copilot es un harness con modelos de varios proveedores, así que la herramienta sola no indica el modelo.</span></li><li data-step="1"><span class="num">C</span><span>Gemini es un harness y Copilot es un modelo.</span></li><li data-step="1"><span class="num">D</span><span>Ambos son servidores MCP.</span></li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-quiz" data-theme="dark" data-title="Pregunta 2" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">Pregunta 2</p>
+<h2 class="h1" data-step="0" data-split="words">Sin excepciones.</h2>
+          <p class="lead-line" data-step="0" data-delay="300">El agente debe correr las pruebas después de cada edición de archivo, sin excepciones. ¿Qué pieza lo garantiza?</p>
+          <p class="callout" data-step="2"><strong>Respuesta: C.</strong> Los skills, las herramientas MCP y los subagentes se usan cuando el modelo lo decide. Un hook lo ejecuta el harness.</p>
+        </div>
+        <div class="col-visual">
+          <ol class="numbered"><li data-step="1"><span class="num">A</span><span>Un skill que diga “siempre corre las pruebas”.</span></li><li data-step="1"><span class="num">B</span><span>Un servidor MCP conectado al sistema de CI.</span></li><li data-step="1"><span class="num">C</span><span>Un hook que ejecute el comando de pruebas tras cada edición.</span></li><li data-step="1"><span class="num">D</span><span>Un subagente dedicado a las pruebas.</span></li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-activity" data-theme="light" data-title="Actividad" >
+      <div class="stage split-2">
+        <div class="col-text">
+          <p class="eyebrow" data-step="0">Actividad · 10 minutos · en parejas</p>
+<h2 class="h1" data-step="0" data-split="words">Mapea la herramienta que usas.</h2>
+          <p class="lead-line" data-step="0" data-delay="300">Elige la herramienta de IA para código que más usas y responde las cuatro preguntas. Donde no sepas, escribe dónde lo buscarías.</p>
+          <p class="callout" data-step="5">Para compartir: una cosa que te sorprendió y la primera extensión que construirías.</p>
+        </div>
+        <div class="col-visual">
+          <ol class="numbered"><li data-step="1"><span class="num">1</span><span><strong>Modelo.</strong> ¿Qué modelo responde? ¿Se puede cambiar?</span></li><li data-step="2"><span class="num">2</span><span><strong>Harness.</strong> ¿Qué hace solo y para qué pide permiso?</span></li><li data-step="3"><span class="num">3</span><span><strong>Extensiones.</strong> ¿Tiene skills, MCP, hooks o plugins? ¿Cuáles te servirían?</span></li><li data-step="4"><span class="num">4</span><span><strong>Cuenta.</strong> ¿En qué unidad se paga y qué pasa al llegar al límite?</span></li></ol>
+        </div>
+      </div>
+    </section>
+    <section class="slide s-close" data-theme="dark" data-title="Cierre" data-effect="flow" data-fx-y="0.5" data-transition="stinger">
+      <canvas class="fx-canvas" aria-hidden="true"></canvas>
+      <div class="stage">
+        <p class="eyebrow" data-step="0">De tokens a plugins</p>
+        <p class="closing" data-step="0" data-delay="200" data-split="words">Modelo, harness, extensiones. <span class="accent">Siempre.</span></p>
+        <p class="thanks" data-step="1" data-anim="fade">Los tokens son la moneda y el contexto es el recurso escaso. Siguiente paso: escribir tu primer skill.</p>
+      </div>
+    </section>
+    <section class="slide s-gloss" data-theme="light" data-title="Glosario 1" data-appendix>
+      <div class="stage">
+        <p class="eyebrow" data-step="0">Apéndice</p>
+<h2 class="h1" data-step="0" data-split="words">Glosario 1 de 2.</h2>
+        <div class="fit-grid"><div class="fit-col" data-step="0"><ul class="fit-list"><li><strong>LLM:</strong> red neuronal entrenada para predecir el siguiente token.</li><li><strong>Modelo de frontera:</strong> uno de los modelos más capaces del momento.</li><li><strong>Token:</strong> unidad de texto que un modelo lee y escribe.</li><li><strong>Ventana de contexto:</strong> máximo de tokens que el modelo ve a la vez.</li></ul></div><div class="fit-col" data-step="0"><ul class="fit-list"><li><strong>Sesión:</strong> una conversación con su contexto acumulado.</li><li><strong>Harness:</strong> software alrededor del modelo: ciclo, herramientas, permisos, contexto.</li><li><strong>Agente:</strong> un modelo que trabaja en un ciclo con herramientas.</li><li><strong>Subagente:</strong> agente ayudante con su propio contexto.</li></ul></div></div>
+      </div>
+    </section>
+    <section class="slide s-gloss" data-theme="dark" data-title="Glosario 2" data-appendix>
+      <div class="stage">
+        <p class="eyebrow" data-step="0">Apéndice</p>
+<h2 class="h1" data-step="0" data-split="words">Glosario 2 de 2.</h2>
+        <div class="fit-grid"><div class="fit-col" data-step="0"><ul class="fit-list"><li><strong>Skill:</strong> instrucciones en SKILL.md, cargadas bajo demanda.</li><li><strong>MCP:</strong> estándar abierto para conectar agentes con sistemas externos.</li><li><strong>Hook:</strong> comando que el harness ejecuta en un punto fijo.</li><li><strong>Plugin:</strong> paquete de skills, agentes, hooks y servidores MCP.</li></ul></div><div class="fit-col" data-step="0"><ul class="fit-list"><li><strong>Marketplace:</strong> catálogo que lista plugins y su origen.</li><li><strong>Herdr:</strong> multiplexor de terminal de terceros para agentes.</li><li><strong>Límite de uso:</strong> uso incluido en un plan, se reinicia periódicamente.</li><li><strong>Créditos:</strong> saldo pagado para continuar más allá del límite.</li></ul></div></div>
+      </div>
+    </section>
+    <section class="slide s-sources" data-theme="light" data-title="Fuentes" data-appendix>
+      <div class="stage">
+        <p class="eyebrow" data-step="0">Apéndice</p>
+<h2 class="h1" data-step="0" data-split="words">Fuentes.</h2>
+        <dl class="who"><div class="who-row" data-step="0"><dt>1</dt><dd><strong>Claude Code · plugins, skills, VS Code, costos</strong> · <a class="accent" href="https://code.claude.com/docs">code.claude.com/docs</a></dd></div><div class="who-row" data-step="0"><dt>2</dt><dd><strong>Créditos de uso de Claude</strong> · <a class="accent" href="https://support.claude.com">support.claude.com</a></dd></div><div class="who-row" data-step="0"><dt>3</dt><dd><strong>Model Context Protocol</strong> · <a class="accent" href="https://modelcontextprotocol.io">modelcontextprotocol.io</a></dd></div><div class="who-row" data-step="0"><dt>4</dt><dd><strong>Gemini CLI</strong> · <a class="accent" href="https://developers.google.com/gemini-code-assist/docs/gemini-cli">developers.google.com/gemini-code-assist/docs/gemini-cli</a></dd></div><div class="who-row" data-step="0"><dt>5</dt><dd><strong>GitHub Copilot</strong> · <a class="accent" href="https://docs.github.com/copilot">docs.github.com/copilot</a></dd></div><div class="who-row" data-step="0"><dt>6</dt><dd><strong>Herdr</strong> · <a class="accent" href="https://herdr.dev">herdr.dev</a></dd></div></dl>
+        <p class="footnote" data-step="0">Revisado en diciembre de 2026. Los nombres de productos, las listas de modelos, los límites y los precios cambian con frecuencia.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="stinger" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <nav id="deck-controls" class="controls" aria-label="Controles de la presentación" hidden>
+    <span class="counter" aria-hidden="true"><b class="c-now">1</b> / <span class="c-total">1</span></span>
+    <div class="progress" aria-hidden="true"><span class="progress-bar"></span></div>
+    <span class="hint" aria-hidden="true">Presiona → o desliza</span>
+    <button type="button" class="btn btn-prev" aria-label="Anterior"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7"/></svg></button>
+    <button type="button" class="btn btn-next" aria-label="Siguiente"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7"/></svg></button>
+    <button type="button" class="btn btn-fs" aria-label="Enter fullscreen" aria-pressed="false" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+  </nav>
+  <p class="sr-only" aria-live="polite" id="announcer"></p>
+  <script src="app.js" defer></script>
+</body>
+</html>
