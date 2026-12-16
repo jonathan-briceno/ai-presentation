@@ -423,3 +423,34 @@ svg [data-step], svg [data-step] * { transform-box: fill-box; transform-origin: 
 .s-hub .pipeline text { fill: var(--on-accent); font-size: 24px; font-weight: 800; text-anchor: middle; }
 .s-hub .aws rect { fill: none; stroke: var(--fg); stroke-width: 2.5; }
 .s-hub .aws text { font-size: 24px; font-weight: 800; text-anchor: middle; }
+
+/* ---------- Kit de diagrama s-sub: agente principal, subagente y su contexto ---------- */
+.s-sub .label { font-size: 22px; font-weight: 800; text-anchor: middle; }
+.s-sub .sub-label { font-size: 18px; fill: var(--muted); text-anchor: middle; }
+.s-sub .bot-main .shell { fill: var(--accent-fill); }
+.s-sub .bot-sub .shell { fill: var(--ok); }
+.s-sub .bot .face { fill: var(--bg); }
+.s-sub .bot .mouth { fill: none; stroke: var(--bg); stroke-width: 4; stroke-linecap: round; }
+.s-sub .bot-main .limb { stroke: var(--accent-fill); }
+.s-sub .bot-sub .limb { stroke: var(--ok); }
+.s-sub .limb { fill: none; stroke-width: 7; stroke-linecap: round; }
+.s-sub .sheet { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+.s-sub .meter-bg { fill: var(--surface-2); }
+.s-sub .meter-ok { fill: var(--ok); }
+.s-sub .meter-full { fill: var(--warn); }
+.s-sub .bubble rect, .s-sub .bubble path { fill: var(--surface); stroke: var(--line-strong); stroke-width: 2; }
+.s-sub .bubble text { font-size: 19px; font-weight: 700; text-anchor: middle; }
+.s-sub .go { fill: none; stroke: var(--accent-fill); stroke-width: 4; stroke-linecap: round; }
+.s-sub .go-head { fill: var(--accent-fill); }
+.s-sub .back { fill: none; stroke: var(--ok); stroke-width: 4; stroke-linecap: round; }
+.s-sub .back-head { fill: var(--ok); }
+.s-sub .own-link { fill: none; stroke: var(--ok); stroke-width: 3; }
+.s-sub .own > rect:first-child { fill: var(--surface); stroke: var(--ok); stroke-width: 3; stroke-dasharray: 10 7; }
+.s-sub .note rect { fill: var(--surface); stroke: var(--accent-fill); stroke-width: 2.5; }
+.s-sub .note text { font-family: var(--font-mono); font-size: 22px; font-weight: 700; text-anchor: middle; fill: var(--accent); }
+.s-sub .bob { animation: bot-bob 1.3s ease-in-out infinite alternate; }
+.s-sub .bob-slow { animation-duration: 2.6s; }
+@keyframes bot-bob { to { transform: translateY(-7px); } }
+.slide:not(.is-active) .bob { animation-play-state: paused; }
+.reduce .bob { animation: none; }
+@media (prefers-reduced-motion: reduce) { .bob { animation: none; } }

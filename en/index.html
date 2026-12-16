@@ -66,11 +66,11 @@
         </div>
         <div class="col-visual">
           <dl class="who">
-            <div class="who-row" data-step="1"><dt>Mid-size</dt><dd>Balance of quality, speed and cost. The choice for everyday coding.</dd></div>
-            <div class="who-row" data-step="2"><dt>Frontier</dt><dd>Best reasoning, slower and most expensive. For design, hard bugs and long tasks.</dd></div>
-            <div class="who-row" data-step="3"><dt>Small</dt><dd>Fast and cheap, with less depth. For searches, renames and summaries.</dd></div>
+            <div class="who-row" data-step="1"><dt>Mid-size</dt><dd>Balance of quality, speed and cost, for everyday coding. <strong>Claude Sonnet, Gemini Flash, GPT mini.</strong></dd></div>
+            <div class="who-row" data-step="2"><dt>Frontier</dt><dd>Best reasoning, slower and most expensive, for long and hard tasks. <strong>Claude Opus, Gemini Pro, the main GPT.</strong></dd></div>
+            <div class="who-row" data-step="3"><dt>Small</dt><dd>Fast and cheap, for searches and summaries. <strong>Claude Haiku, Gemini Flash-Lite, GPT nano.</strong></dd></div>
           </dl>
-          <p class="callout" data-step="4">Typical mistake: using the largest model for everything. It spends the limit faster with no gain on simple work.</p>
+          <p class="callout" data-step="4">These are tier names: the version number changes every few months. Typical mistake: using the largest one for everything.</p>
         </div>
       </div>
     </section>
@@ -172,7 +172,7 @@
         </div>
       </div>
     </section>
-    <section class="slide s-ephemeral" data-theme="light" data-title="Subagent" >
+    <section class="slide s-sub" data-theme="light" data-title="Subagent" >
       <div class="stage split-2">
         <div class="col-text">
           <p class="eyebrow" data-step="0">2 · The machine</p>
@@ -181,22 +181,29 @@
           <p class="bridge" data-step="4">It only knows what the delegation message tells it.</p>
         </div>
         <figure class="col-visual">
-          <svg class="diagram" viewBox="0 0 760 430" role="img" aria-labelledby="cap-sub">
-            <path class="trunk" data-step="0" data-anim="draw" pathLength="1" d="M40 320 H720"/>
-            <text class="mono-label" data-step="0" x="40" y="370">main agent</text>
-            <circle class="commit" data-step="1" data-anim="scale" cx="140" cy="320" r="12"/>
-            <path class="branch" data-step="1" data-anim="draw" pathLength="1" d="M140 320 C 210 320 200 180 280 180 H 460"/>
-            <circle class="branch-commit" data-step="1" data-anim="scale" cx="330" cy="180" r="10"/>
-            <circle class="branch-commit" data-step="1" data-anim="scale" cx="410" cy="180" r="10"/>
-            <text class="mono-label small" data-step="1" x="70" y="250">subagent</text>
-            <path class="eph-link" data-step="2" data-anim="draw" pathLength="1" d="M370 180 V130"/>
-            <g class="eph-env" data-step="2" data-anim="scale"><rect x="220" y="34" width="300" height="96" rx="14"/><text class="eph-title" x="370" y="74">Own context</text><text class="eph-sub" x="370" y="104">reads 40 files here</text></g>
-            <path class="branch" data-step="3" data-anim="draw" pathLength="1" d="M460 180 C 540 180 530 320 600 320"/>
-            <circle class="commit" data-step="3" data-anim="scale" cx="600" cy="320" r="12"/>
-            <g class="tag" data-step="3" data-anim="drop"><rect x="535" y="232" width="130" height="44" rx="10"/><text x="600" y="262">6 lines</text></g>
-            <text class="aside" data-step="3" x="600" y="375">only the result returns</text>
+          <svg class="diagram" viewBox="0 0 760 470" role="img" aria-labelledby="cap-sub">
+            <g data-step="0" data-anim="fade">
+              <text class="sub-label" x="130" y="150">context: light</text>
+              <rect class="meter-bg" x="60" y="160" width="140" height="16" rx="8"/><rect class="meter-ok" x="60" y="160" width="34" height="16" rx="8"/>
+              <g transform="translate(130 215) scale(1.15)" class="bot bot-main"><g class="bob bob-slow"><line class="limb" x1="0" y1="-6" x2="0" y2="-22"/><circle class="shell" cx="0" cy="-27" r="6"/><rect class="shell" x="-38" y="-6" width="76" height="56" rx="16"/><circle class="face" cx="-15" cy="19" r="7"/><circle class="face" cx="15" cy="19" r="7"/><path class="mouth" d="M-12 33 Q0 43 12 33"/><rect class="shell" x="-30" y="56" width="60" height="50" rx="12"/><line class="limb" x1="-30" y1="70" x2="-50" y2="90"/><line class="limb" x1="30" y1="70" x2="52" y2="54"/><line class="limb" x1="-14" y1="106" x2="-14" y2="126"/><line class="limb" x1="14" y1="106" x2="14" y2="126"/></g></g>
+              <text class="label" x="130" y="405">Main agent</text>
+              <g class="pile"><rect class="sheet" x="598" y="352" width="96" height="18" rx="4"/><rect class="sheet" x="608" y="337" width="96" height="18" rx="4"/><rect class="sheet" x="598" y="322" width="96" height="18" rx="4"/><rect class="sheet" x="608" y="307" width="96" height="18" rx="4"/><rect class="sheet" x="598" y="292" width="96" height="18" rx="4"/><rect class="sheet" x="608" y="277" width="96" height="18" rx="4"/><rect class="sheet" x="598" y="262" width="96" height="18" rx="4"/></g>
+              <text class="label" x="650" y="405">40 files</text>
+            </g>
+            <g class="bubble" data-step="1" data-until="2" data-anim="pop"><rect x="205" y="176" width="190" height="66" rx="18"/><path d="M212 226 L190 244 L232 238 Z"/><text x="300" y="204">Who calls the</text><text x="300" y="228">payments API?</text></g>
+            <path class="go" data-step="1" data-anim="draw" pathLength="1" d="M215 300 C 290 268 370 268 432 296"/>
+            <polygon class="go-head" data-step="1" data-anim="fade" data-delay="700" points="446,302 424,304 434,286"/>
+            <g data-step="1" data-anim="pop" data-delay="350"><g transform="translate(505 262) scale(.82)" class="bot bot-sub"><g class="bob"><line class="limb" x1="0" y1="-6" x2="0" y2="-22"/><circle class="shell" cx="0" cy="-27" r="6"/><rect class="shell" x="-38" y="-6" width="76" height="56" rx="16"/><circle class="face" cx="-15" cy="19" r="7"/><circle class="face" cx="15" cy="19" r="7"/><path class="mouth" d="M-12 33 Q0 43 12 33"/><rect class="shell" x="-30" y="56" width="60" height="50" rx="12"/><line class="limb" x1="-30" y1="70" x2="-50" y2="90"/><line class="limb" x1="30" y1="70" x2="52" y2="54"/><line class="limb" x1="-14" y1="106" x2="-14" y2="126"/><line class="limb" x1="14" y1="106" x2="14" y2="126"/></g></g></g>
+            <text class="sub-label" data-step="1" data-delay="350" x="505" y="405">subagent</text>
+            <path class="own-link" data-step="2" data-anim="draw" pathLength="1" d="M505 236 V164"/>
+            <g class="own" data-step="2" data-anim="scale"><rect x="410" y="34" width="330" height="130" rx="18"/><text class="label" x="575" y="72">Own context</text><rect class="meter-bg" x="440" y="88" width="270" height="18" rx="9"/><rect class="meter-full" x="440" y="88" width="246" height="18" rx="9"/><text class="sub-label" x="575" y="140">filled with the 40 files</text></g>
+            <g data-step="2" data-anim="drop" data-delay="300"><polygon class="sheet fly" points="604,200 650,190 653,203 607,213"/><polygon class="sheet fly" points="662,226 708,234 706,247 660,239"/><polygon class="sheet fly" points="590,262 636,256 638,269 592,275"/></g>
+            <path class="back" data-step="3" data-anim="draw" pathLength="1" d="M462 372 C 392 440 296 440 240 386"/>
+            <polygon class="back-head" data-step="3" data-anim="fade" data-delay="800" points="228,372 254,380 236,398"/>
+            <g class="note" data-step="3" data-anim="drop" data-delay="400"><rect x="284" y="404" width="130" height="46" rx="10"/><text x="349" y="435">6 lines</text></g>
+            <g class="bubble" data-step="3" data-anim="pop" data-delay="900"><rect x="205" y="176" width="190" height="66" rx="18"/><path d="M212 226 L190 244 L232 238 Z"/><text x="300" y="204">Got it. And I am</text><text x="300" y="228">still light.</text></g>
           </svg>
-          <figcaption class="sr-only" id="cap-sub">The main agent delegates to a subagent that works in its own context and returns only a short result.</figcaption>
+          <figcaption class="sr-only" id="cap-sub">The main agent, with a light context, asks a subagent who calls the payments API. The subagent fills its own context with 40 files and returns a 6-line note.</figcaption>
         </figure>
       </div>
     </section>
